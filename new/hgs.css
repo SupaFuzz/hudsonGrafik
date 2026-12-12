@@ -14,8 +14,7 @@ div.bodyFrame {
 */
 div.bkndFrame {
     position:                   fixed;
-
-    width:                      85.807049875vh;
+    width:                      clamp(20rem, 85.807049875vw, 1010px);
     height:                     90%;
     z-index:                    1;
     border-radius:              1vw;
@@ -47,6 +46,21 @@ div.botSwooshBknd {
     border-bottom-right-radius:     1.05vw;
     border-bottom-left-radius:      1.05vw;
     align-self:                     end;
+}
+/* the logo */
+div.topSwooshBknd:after {
+    content: '\00A0';
+    display: block;
+    position: absolute;
+    z-index: 10;
+    left: 3rem;
+    top: -2rem;
+    width: 10em;
+    height: 3.5em;
+    background-color: green;
+    background: url('./gfx/hgs_1.svg');
+    background-repeat: no-repeat;
+    background-size: contain;
 }
 
 
