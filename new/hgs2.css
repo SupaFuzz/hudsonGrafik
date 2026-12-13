@@ -1,0 +1,53 @@
+/*
+    bodyFrame
+*/
+div.bodyFrame {
+    display:                    grid;
+    place-items:                center;
+    width:                      100%;
+    height:                     100%;
+}
+div.topSwooshBknd {
+	width: 100vw;
+	height: 100vh;
+	background: url('./gfx/top-swoop-w-logo.svg');
+	background-size: contain;
+	background-repeat: no-repeat;
+}
+
+
+/* global defaults */
+html, body {
+  position:                     fixed;
+  overflow:                     hidden;
+  height:                       100%;
+  width:                        100%;
+}
+
+body {
+	font-size:					2.5em;
+	font-family:				-apple-system, Helvetica, Arial, sans-serif;
+	margin:						0;
+	padding:					0;
+	text-align:					center;
+    /* default is dark mode */
+    background-color:           rgb(255,255,255);
+}
+button[data-default='true']{
+	font-weight:				bolder;
+}
+button {
+	user-select: 				none;
+    -webkit-user-select:        none;
+	border-radius:				.25em;
+	font-size:					1em;
+	padding:					.25em .5em .25em .5em;
+}
+button:focus {
+	outline: none;
+}
+input, select, textarea {
+	font-size:				1.25em;
+	border-radius: 			.4em;
+	padding:				.25em .5em .25em .5em;
+}
