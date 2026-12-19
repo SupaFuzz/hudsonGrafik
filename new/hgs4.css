@@ -25,12 +25,14 @@
 	fill-opacity: 0;
 }
 .menu_bknd:hover {
-	fill-opacity: .35;
+    fill-opacity: .25;
 }
 .menu_bknd[data-selected="true"] {
 	fill-opacity: .72;
 }
-
+.ui[data-selected="false"] {
+    display: none;
+}
 
 
 /* global defaults */
