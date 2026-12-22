@@ -1,6 +1,6 @@
 .bodyFrame {
   width: 100%;
-   height: clamp(auto, 100vh, 100%);
+  height: max(100vh, 100%);
   display: block;
   background-color: rgb(243, 243, 243);
 
