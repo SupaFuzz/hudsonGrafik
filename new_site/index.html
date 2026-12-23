@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+
+        <meta charset="utf-8" />
+        <link rel="stylesheet" type="text/css" href="./hgs4.css">
+
+        <!-- start it up -->
+        <script type="text/javascript">
+            document.addEventListener("DOMContentLoaded", function(evt){
+                // do things
+                const url = new URL(window.location);
+
+                // well lets see if we can hang click handlers off these things
+                const menu_elements = {};
+                const uis = Array.from(document.body.querySelectorAll('div.ui'));
+                document.querySelectorAll("#header .menu_bknd").forEach((el) => {
+                    menu_elements[`${el.id}`] = el;
+                    el.addEventListener('click', (evt) => {
+                        Object.keys(menu_elements).filter((n) => {return(n !== evt.target.id)}).map((n) => {return(menu_elements[n])}).forEach((el) => { el.dataset.selected = false;  });
+                        uis.filter((el) => {return(el.dataset.name !== evt.target.id)}).forEach((el) => {el.dataset.selected = false; });
+                        menu_elements[evt.target.id].dataset.selected = true;
+                        uis.filter((el) => {return(el.dataset.name == evt.target.id)}).forEach((el) => {el.dataset.selected = true; });
+                        url.searchParams.set('p', evt.target.id);
+                        window.history.pushState({}, '', url);
+                    });
+                });
+
+                /*
+                    set the default selection from the url
+                        * about
+                        * equip
+                        * euro
+                        * contact
+                        * partners
+                */
+                const params = new URLSearchParams(window.location.search);
+                if (params.has('p') && (menu_elements[params.get('p')] instanceof Element)){
+                    menu_elements[params.get('p')].dispatchEvent(new MouseEvent('click'));
+                }else{
+                    menu_elements.home.dispatchEvent(new MouseEvent('click'));
+                }
+            });
+        </script>
+    </head>
+    <body>
+        <div class="bodyFrame">
+
+            <!--#include virtual="./gfx/top-swoop-w-logo.svg" -->
+            <!--#include virtual="./home.shtml" -->
+            <!--#include virtual="./about.shtml" -->
+
+            <div class="ui" data-name="equip" data-selected="false">
+                <h2>used equipment</h2>
+            </div>
+            <div class="ui" data-name="euro" data-selected="false">
+                <h2>europe</h2>
+            </div>
+            <div class="ui" data-name="contact" data-selected="false">
+                <h2>contact</h2>
+            </div>
+            <div class="ui" data-name="partners" data-selected="false">
+                <h2>partners</h2>
+            </div>
+        </div>
+    </body>
+</html>

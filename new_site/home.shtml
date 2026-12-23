@@ -1,0 +1,37 @@
+<div class="ui" data-name="home" data-selected="false">
+    <div id="main_splash">
+        <h2><span class="a">Analog</span><span class="s">Soul</span></h2>
+        <span class="tag"><span class="cont"><strong>Museum Quality</strong> fine art reproduction for the absolute highest quality available.</span></span>
+    </div>
+    <div class="testify">
+        <p><span class="quote">
+            "Film is becoming increasingly important as our society dives deeper into the digital realm.
+            Analog processes may become the only way to prove that your Art is real and not artificially generated."
+           </span><br><span class="attr">Some Guy, Curator<br>Art Institute of Some Guy</span>
+       </p>
+    </div>
+    <div class="testify" data-left="true">
+        <p><span class="quote">
+            "Scanning one pixel at a time instead of thousands or millions is what makes the difference.  Photo Multipliers can see far deeper into the densest areas of the film than any CCD can."
+           </span><br><span class="attr">Dude Duderson<br>Visual Effects Influencer</span>
+       </p>
+    </div>
+    <div class="endcap">
+        <div class="supported">
+            <h1>Supported Machines</h1>
+            <ul>
+                <li>Tango / Primescan</li>
+                <li>S3400 / S3900</li>
+                <li>Nexscan</li>
+                <li>Topaz I &amp; II</li>
+            </ul>
+        </div>
+        <div class="coolIcons">
+            <div class="cool" id="one">&nbsp;</div>
+            <div class="cool" id="two">&nbsp;</div>
+            <div class="cool" id="three">&nbsp;</div>
+            <div class="cool" id="four">&nbsp;</div>
+            <div class="cool" id="five">&nbsp;</div>
+        </div>
+    </div>
+</div>
