@@ -1,9 +1,8 @@
 .bodyFrame {
   width: 100%;
-  height: max(100vh, 100%);
   display: block;
   background-color: rgb(243, 243, 243);
-
+  min-height: 100dvh;
 }
 
 #header {
@@ -124,13 +123,260 @@
     margin-top: 1rem;
     display: inline-block;
 }
+.supported {
+    font-size: 1rem;
+    text-align: left;
+    font-family: Optima;
+    width: max-content;
+    padding-right: 1rem;
+    border-right: 1px solid rgba(15, 15, 15, .3);
+}
+.endcap {
+    margin-top: 5rem;
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    align-items: center;
+}
+.coolIcons {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    justify-items: center;
+}
+.coolIcons .cool {
+    place-content: center;
+    background-color: rgba(15, 15, 15, .15);
+    width: 6rem;
+    height: 6rem;
 
-/* global defaults */
-html, body {
-  height:                       100%;
-  width:                        100%;
+}
+#one {
+    background: url('../grfx/equipment_icons/primescan_84.jpg');
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+#two {
+    background: url('../grfx/equipment_icons/linoscan.jpg');
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+#three {
+    background: url('../grfx/equipment_icons/tango.jpg');
+    background-repeat: no-repeat;
+    background-size: contain;
 }
 
+
+/* global defaults */
+body {
+	font-size:					2.5em;
+	font-family:				-apple-system, Helvetica, Arial, sans-serif;
+	margin:						0;
+	padding:					0;
+	text-align:					center;
+    /* default is dark mode */
+    background-color:           rgb(255,255,255);
+}
+button[data-default='true']{
+	font-weight:				bolder;
+}
+button {
+	user-select: 				none;
+    -webkit-user-select:        none;
+	border-radius:				.25em;
+	font-size:					1em;
+	padding:					.25em .5em .25em .5em;
+}
+button:focus {
+	outline: none;
+}
+input, select, textarea {
+	font-size:				1.25em;
+	border-radius: 			.4em;
+	padding:				.25em .5em .25em .5em;
+}
+.bodyFrame {
+  width: 100%;
+  display: block;
+  background-color: rgb(243, 243, 243);
+  min-height: 100dvh;
+}
+
+#header {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+@media (pointer: fine) {
+  .bodyFrame {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+}
+.menu_text {
+	pointer-events: none;
+}
+.menu_bknd {
+	pointer-events: all;
+	fill-opacity: 0;
+}
+.menu_bknd:hover {
+    fill-opacity: .25;
+}
+.menu_bknd[data-selected="true"] {
+	fill-opacity: .72;
+}
+.ui[data-selected="false"] {
+    display: none;
+}
+@font-face {
+  font-family: 'Optima';
+  src: url('./gfx/OPTIMA.woff2') format('woff2');
+}
+
+.ui[data-name="home"]:not([data-selected="false"]){
+    display: grid;
+}
+#main_splash {
+    display: grid;
+    place-content: center;
+    background: url('./gfx/IMG_8422.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size:contain;
+    aspect-ratio: 3888/2175;
+    width: 90%;
+    display: block;
+    justify-self: center;
+    border-radius: 2rem;
+    border: .128rem solid rgb(120,26,19);
+    font-family: Optima;
+    animation: sfx ease-out 2.5s;
+}
+@keyframes sfx{
+    0% { filter: hue-rotate(80deg); opacity: 0; }
+    100% { filter: hue-rotate(0deg); opacity: 1;}
+}
+#main_splash .supported {
+    font-size: 1rem;
+    width: max-content;
+    margin: 1rem;
+    color: rgba(240,240,240);
+    background-color: rgba(53,53,53,.75);
+    padding: .25rem .5rem .25rem .5rem;
+    border-radius: 1rem;
+}
+
+#main_splash ul {
+    text-align: left;
+}
+#main_splash h2 {
+    font-size: clamp(1rem, 12vw, 10rem);
+    background: linear-gradient(90deg, rgba(240, 240, 240, .5), rgba(240, 240, 240, 0));
+    margin: 0;
+}
+#main_splash h2 span.a {
+    margin-right: 2rem;
+}
+#main_splash h2 span.s {
+    color: rgb(125,29,22);
+}
+#main_splash span.tag {
+    transform-origin: top left;
+    font-size: clamp(1vw, 2.25vw, 2rem);
+    margin-left: 16rem;
+    margin-top: 3.5rem;
+    width: 33%;
+    display: inline-block;
+    text-align: right;
+    padding: 1rem;
+    background: linear-gradient(90deg, rgba(240, 240, 240, 0), rgba(240, 240, 240, .8));
+    transform: skewX(12deg);
+    animation: sfx ease-in 4s;
+}
+#main_splash span.tag .cont {
+    transform: skewX(-12deg);
+    display: inline-block;
+    margin: 0;
+}
+.testify {
+    font-family: Optima;
+    font-size: clamp(1vw, 1.75vw, 1.5rem);
+    text-align: right;
+    max-width: 45%;
+    justify-self: right;
+    margin-right: 5rem;
+    animation: sfx ease-in 4.5s;
+}
+.testify[data-left="true"]{
+    justify-self: left;
+    text-align: left;
+    margin-left: 5rem;
+     animation: sfx ease-in 5s;
+}
+.testify span.attr {
+    opacity: .5;
+    font-weight:  lighter;
+    margin-top: 1rem;
+    display: inline-block;
+}
+.supported {
+    font-size: 1rem;
+    text-align: left;
+    font-family: Optima;
+    width: max-content;
+    padding-right: 1rem;
+    border-right: 1px solid rgba(15, 15, 15, .3);
+    padding: 1rem;
+}
+.supported h1 {
+    font-size: 1.5rem;
+}
+.endcap {
+    margin-top: 5rem;
+    margin-bottom: 3rem;
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    align-items: center;
+}
+.coolIcons {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    justify-items: center;
+}
+.coolIcons .cool {
+    place-content: center;
+    background-color: rgba(15, 15, 15, .15);
+    width: clamp(1vw, 6rem, 9vw);
+    width: clamp(1vw, 6rem, 9vw);
+
+}
+#one {
+    background: url('../grfx/equipment_icons/primescan_84.jpg');
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+#two {
+    background: url('../grfx/equipment_icons/linoscan.jpg');
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+#three {
+    background: url('../grfx/equipment_icons/tango.jpg');
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+#four {
+    background: url('../grfx/equipment_icons/topaz.jpg');
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+#five {
+    background: url('../grfx/equipment_icons/s3900.jpg');
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+/* global defaults */
 body {
 	font-size:					2.5em;
 	font-family:				-apple-system, Helvetica, Arial, sans-serif;
