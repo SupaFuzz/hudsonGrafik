@@ -29,6 +29,9 @@
 .menu_bknd[data-selected="true"] {
 	fill-opacity: .72;
 }
+#phone_num {
+    display: none;
+}
 .ui[data-selected="false"] {
     display: none;
 }
