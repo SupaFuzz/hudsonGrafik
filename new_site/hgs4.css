@@ -180,9 +180,11 @@
 }
 
 /* about */
+.ui[data-name="about"]:not([data-selected="false"]){
+    display: grid;
+}
 .ui[data-name="about"]{
     font-family: Optima;
-    display: grid;
     color: rgb(64,64,64);
     font-size: clamp(1vw, 3vw, 2.5rem);
 
